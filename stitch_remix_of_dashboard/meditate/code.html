@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Zenith - Guided Meditation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Plus_Jakarta_Sans:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e1e3dc",
+                    "surface-container": "#ecefe8",
+                    "secondary-fixed-dim": "#e3beba",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#c9c7bc",
+                    "outline-variant": "#c5c8be",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#2e312d",
+                    "primary-container": "#98a68e",
+                    "on-secondary-fixed": "#2b1614",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#a4a298",
+                    "on-secondary-fixed-variant": "#5b403d",
+                    "primary-fixed-dim": "#bdcbb2",
+                    "on-primary-fixed": "#131e0e",
+                    "primary": "#55624d",
+                    "background": "#f8faf3",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f2f4ed",
+                    "secondary-container": "#fed7d2",
+                    "surface-dim": "#d8dbd4",
+                    "surface": "#f8faf3",
+                    "on-tertiary-fixed": "#1c1c15",
+                    "on-primary-fixed-variant": "#3e4a37",
+                    "outline": "#757870",
+                    "on-surface": "#191c18",
+                    "tertiary-fixed": "#e5e2d8",
+                    "on-tertiary-fixed-variant": "#48473f",
+                    "on-secondary-container": "#795b58",
+                    "on-primary-container": "#2f3c29",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e1e3dc",
+                    "secondary-fixed": "#ffdad6",
+                    "secondary": "#755754",
+                    "on-surface-variant": "#444841",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e7e9e2",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f8faf3",
+                    "surface-tint": "#55624d",
+                    "tertiary": "#605f56",
+                    "on-background": "#191c18",
+                    "on-tertiary-container": "#393931",
+                    "inverse-primary": "#bdcbb2",
+                    "primary-fixed": "#d9e7cd",
+                    "inverse-on-surface": "#eff2ea"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "display": ["Manrope"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .glass-pill {
+        background: rgba(248, 250, 243, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .ambient-shadow {
+        box-shadow: 0 20px 40px -10px rgba(85, 98, 77, 0.08);
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      }
+      .active-glow {
+        filter: drop-shadow(0 0 4px rgba(85, 98, 77, 0.4));
+      }
+      ::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed antialiased">
+<!-- Top Navigation Anchor -->
+<nav class="sticky top-0 z-50 flex items-center justify-between px-6 py-4 bg-background/80 backdrop-blur-md">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface" data-icon="menu">menu</span>
+<h1 class="text-xl font-extrabold font-headline tracking-tight text-primary">Zenith</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+<span class="material-symbols-outlined text-primary" data-icon="account_circle">account_circle</span>
+</div>
+</nav>
+<main class="max-w-screen-xl mx-auto px-6 pb-32">
+<!-- Editorial Header -->
+<header class="py-12 text-center md:text-left">
+<p class="font-label text-sm uppercase tracking-widest text-on-surface-variant mb-3">Library</p>
+<h2 class="text-4xl md:text-6xl font-headline font-extrabold text-primary leading-tight">Guided Meditation</h2>
+</header>
+<!-- Featured Hero Card (Bento Style) -->
+<section class="mb-14">
+<div class="relative group cursor-pointer overflow-hidden rounded-[2rem] bg-surface-container-low aspect-[16/10] md:aspect-[21/9] ambient-shadow">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A breathtaking landscape of a mist-covered forest at sunrise, featuring towering ancient trees and soft golden light filtering through the atmosphere. The scene is incredibly tranquil and serene, using a sophisticated palette of sage greens and warm ochres to reflect a high-end light-mode aesthetic. The composition emphasizes vast negative space and natural beauty, evoking a deep sense of calm and luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCizes_LIitv4qRoPk7JIrJZpLeYbMmSNLSGG4-uQD6JDGamcyvWyiHJYjwHvIWGCGhW9M_o-MD7wBLJ13QTWLcAezG9K7dVy_1KRkv1AHKe0Q2u2WaqPcw-5Rm83O826PTIqtQtKF9Meu_hBjP5iwkQdcMHjBwCYIl3A4LRPHkLTpCXH2OZHt0ivVNtKVVIMJol7FbfvYVHkQULPpVT7V7kGiSAslYzO34OcjdJbVFV2RjwYNAHOieirtgF0QYqovlxMcAjE6nSEra"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8 md:p-12 w-full flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<span class="inline-block px-4 py-1 mb-4 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold uppercase tracking-wider">Editor's Pick</span>
+<h3 class="text-3xl md:text-4xl font-headline font-bold text-white mb-2">The Silence of Morning</h3>
+<p class="text-surface-bright/90 max-w-md">Find clarity and intention as the world awakens. A deep immersion into mindful presence.</p>
+</div>
+<button class="flex items-center gap-3 px-8 py-4 bg-surface rounded-full text-primary font-bold shadow-xl transition-all hover:bg-primary-fixed">
+<span class="material-symbols-outlined" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                        24 min
+                    </button>
+</div>
+</div>
+</section>
+<!-- Category: Quick Sessions -->
+<section class="mb-16">
+<div class="flex items-center justify-between mb-8">
+<h4 class="text-2xl font-headline font-bold text-on-surface">Quick Sessions</h4>
+<a class="text-primary font-semibold flex items-center gap-1 hover:underline" href="#">View All <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Session Card 1 -->
+<div class="group flex flex-col gap-4">
+<div class="relative aspect-square rounded-[1.5rem] bg-surface-container-highest overflow-hidden ambient-shadow">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Minimalist abstract digital art depicting soft, flowing waves of cream and sage green. The lighting is diffused and airy, creating a sense of gentle movement and tranquility. The design is modern and editorial, using a high-key light palette that perfectly integrates with a premium wellness app interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjlGd3uJHAAmH5doWFSSZwwltaFKTrYwZ-XMCLojHzyx82-gtP_P6--4vj5crn3YxMg9tf2lpTq4P0QX9ccrQNb5MD2YOHndOx2ymICm3NoDGG5NzF5a6UZPCKXetwgiJQzQjeHMmH2SDN0w_kCLiYYiRVNHY-UrRs4ASQek49pPFiMnV7hZ2eqWmio1mj-X5_pWQ_G8RDoVQ3HNq18B0Po3ZuEMlZo5O-ie19WUxTG74TtRJ0ianBaA53Kiw8xosmX6AOXMI6ITko"/>
+<div class="absolute inset-0 bg-black/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="w-16 h-16 rounded-full glass-pill flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-4xl" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 px-3 py-1 glass-pill rounded-full text-xs font-bold text-on-surface">5 min</div>
+</div>
+<div>
+<h5 class="text-lg font-headline font-bold text-on-surface">Ocean Breath</h5>
+<p class="text-sm text-on-surface-variant">Focus &amp; Reset</p>
+</div>
+</div>
+<!-- Session Card 2 -->
+<div class="group flex flex-col gap-4">
+<div class="relative aspect-square rounded-[1.5rem] bg-surface-container-highest overflow-hidden ambient-shadow">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A minimalist photograph of a single smooth pebble resting on pristine white sand. The lighting is high-key and soft, with delicate shadows that emphasize the organic shape. The color scheme is composed of off-whites and soft greys, evoking a high-end sanctuary aesthetic and quiet contemplation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyqd1pda3wulNcNG15gB6mnjJperL0tEEiOA9XZkHn9UIiXaWqdb4FBeFfGg8wTQYI6GD92S4HTEN-6cYVqzSE-aFzvxtWxqJQadNO-KIU8Yf4V9aJ4ElH82HxTW48eIYHc_IJaMWDuZd83W1ajZSMRIYrulltJXjerIuK3zcmH2UUPMJaS2k3XRGRAiKT01wIfzn4S0LLstFXwBaLfKPwqxtAyWmj0TMgTuFAZj82ao7W--O0SxACtDpj_4OPBMQx6Oq_fLOSwwe8"/>
+<div class="absolute inset-0 bg-black/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="w-16 h-16 rounded-full glass-pill flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-4xl" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 px-3 py-1 glass-pill rounded-full text-xs font-bold text-on-surface">8 min</div>
+</div>
+<div>
+<h5 class="text-lg font-headline font-bold text-on-surface">Grounding Energy</h5>
+<p class="text-sm text-on-surface-variant">Stress Relief</p>
+</div>
+</div>
+<!-- Session Card 3 -->
+<div class="group flex flex-col gap-4">
+<div class="relative aspect-square rounded-[1.5rem] bg-surface-container-highest overflow-hidden ambient-shadow">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Soft-focus photography of a delicate plant stem against a pale morning sky. The image is bathed in soft, natural light with an editorial, high-end feel. The color palette features muted sage and pale cream tones, reflecting the tranquility and breathable nature of a luxury digital sanctuary." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbDlaER3QSmfiJSVqDZBRkSNOxSL3sHeuvcCJ-JgM6AJ_5HPIn4d1PdTfLKdSGDCdZZgyhhOGGjQpBoWF4odN4ENLuHxbmd_W4V9s5eFDR3rv8nNZMLhx_mYLwdcJyjhsBgi2o-OQsTpok0n6lfy9joW0Ffj5oNtgjXG5AcLwghejIIRbcvtjYt7mpv3tfBHT0hu60Nd8dWp-iquQ8sqMv_oc6fKrmd_LLwBKuF9ZFz3bgPM8k2XZIQDDxwcT3kDNGE_Cpf9a8B_J8"/>
+<div class="absolute inset-0 bg-black/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="w-16 h-16 rounded-full glass-pill flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-4xl" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 px-3 py-1 glass-pill rounded-full text-xs font-bold text-on-surface">3 min</div>
+</div>
+<div>
+<h5 class="text-lg font-headline font-bold text-on-surface">Rapid Calm</h5>
+<p class="text-sm text-on-surface-variant">Micro-Meditation</p>
+</div>
+</div>
+<!-- Session Card 4 -->
+<div class="group flex flex-col gap-4">
+<div class="relative aspect-square rounded-[1.5rem] bg-surface-container-highest overflow-hidden ambient-shadow">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Sunlight dapples through the leaves of a dense forest canopy, creating a play of light and shadow on the forest floor. The scene is shot in a high-key, modern style with a focus on vibrant but soft greens and earthy tones. The mood is revitalizing and serene, fitting a premium wellness context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_F8a3NnmGvmfDOvoR01ZAMPXUTZd40pNjw8CY2AXwKOHuUrTA_VaN1teguM00l9j-UJ7n0YuiiYWuC8sfmbNMi-rJPl9fbAweU7scQl89BnBamEfMN1KpXltcRuyyfz1P_TVCKVpTxHFXHepd_RMKhLb_ICH7TC5WJvSZp8oyNvdXB3HbVFAo9y5DtjD3NlbdJ3fN5UZ_QStbfo2HsqinrldxzJTItPEbWgVp_-xGJuDKq8lJ5dqxcwtA5GC4F6DXTfyMGqVFnkaP"/>
+<div class="absolute inset-0 bg-black/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="w-16 h-16 rounded-full glass-pill flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-4xl" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 px-3 py-1 glass-pill rounded-full text-xs font-bold text-on-surface">10 min</div>
+</div>
+<div>
+<h5 class="text-lg font-headline font-bold text-on-surface">Clarity Session</h5>
+<p class="text-sm text-on-surface-variant">Mindfulness</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Category: Deep Sleep (Horizontal Scroller) -->
+<section class="mb-16">
+<h4 class="text-2xl font-headline font-bold text-on-surface mb-8">Deep Sleep</h4>
+<div class="flex overflow-x-auto gap-8 pb-8 snap-x">
+<!-- Large Sleep Card -->
+<div class="flex-none w-[320px] md:w-[450px] snap-start">
+<div class="relative group rounded-[2rem] bg-primary overflow-hidden ambient-shadow h-[280px]">
+<img class="absolute inset-0 w-full h-full object-cover opacity-60" data-alt="A celestial digital painting of a crescent moon in a deep indigo sky, surrounded by soft, glowing nebulas in tones of blush and sage. The lighting is low-key and ethereal, creating a profound sense of peace and night-time tranquility. The visual style is premium and editorial, designed for a high-end sleep experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz7B5xnVfboaam_5iCSn0c8yRGWjg2AGzaeEULaRBXAQdLaV1xle00O_RkdsK5Nwk4UfUq1dYdmDU43kgqlhSZnO-egUwOTl_Xl357OD6Pncx6bF7AG3IFN-OVQm4fg7Ce1C8Jr5PmpSWzLzy_hwPwI2qLbBi_FiYOOZqk3TbYoOpG0kW0CC-Jd3gC8QS2GnTrG2mxGwFiCifgtzJLCUJQ2wSMtR09ghp6rZIfOpcFt4JM7vL7DZgrahvnOxGrGk3BJDV0nvgvaTOt"/>
+<div class="absolute inset-0 p-8 flex flex-col justify-end">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary-container" data-icon="dark_mode" style="font-variation-settings: 'FILL' 1;">dark_mode</span>
+<span class="text-xs font-bold text-secondary-container tracking-widest uppercase">Deep Relaxation</span>
+</div>
+<h5 class="text-2xl font-headline font-bold text-white mb-2">Moonlight Shore</h5>
+<div class="flex items-center justify-between">
+<p class="text-surface-variant text-sm">45 min Sleep Story</p>
+<span class="material-symbols-outlined text-white text-3xl" data-icon="play_circle">play_circle</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Large Sleep Card 2 -->
+<div class="flex-none w-[320px] md:w-[450px] snap-start">
+<div class="relative group rounded-[2rem] bg-secondary overflow-hidden ambient-shadow h-[280px]">
+<img class="absolute inset-0 w-full h-full object-cover opacity-60" data-alt="A serene landscape of rolling hills under a soft twilight sky, featuring muted tones of lavender and charcoal. The lighting is dim and atmospheric, emphasizing a peaceful transition into sleep. The composition is clean and minimalist, reflecting a luxurious and tranquil digital sanctuary for sleep meditation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqgrOnoAKPKDFjbxtlrTbHKUDx5P1LViCSKjLxDUFx57q-OeDbXWHBNXD0lEcy06B9R0vhpz6RWsHGeuMe2n2PDreNNcXk0GWY2M58NVT7QWurXDkOG12R3k24ztpMt68sSwTLZ2SLTSPjcerCfyfVlXI2AUbIMHYrDOlu5hW2iA6sPVBNcl_BwHG-7PLjg2vTLpplS1WyY-IuoIHX3QFSBP3JTeHZC7cQiaITnke107a1hwrwOouYqUecmaNsgHe5oUUbEWZ6Z-8Q"/>
+<div class="absolute inset-0 p-8 flex flex-col justify-end">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary-container" data-icon="bedtime" style="font-variation-settings: 'FILL' 1;">bedtime</span>
+<span class="text-xs font-bold text-secondary-container tracking-widest uppercase">Guided Sleep</span>
+</div>
+<h5 class="text-2xl font-headline font-bold text-white mb-2">Drift to Calm</h5>
+<div class="flex items-center justify-between">
+<p class="text-surface-variant text-sm">30 min Meditation</p>
+<span class="material-symbols-outlined text-white text-3xl" data-icon="play_circle">play_circle</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Large Sleep Card 3 -->
+<div class="flex-none w-[320px] md:w-[450px] snap-start">
+<div class="relative group rounded-[2rem] bg-tertiary overflow-hidden ambient-shadow h-[280px]">
+<img class="absolute inset-0 w-full h-full object-cover opacity-60" data-alt="A dense forest covered in soft winter snow, illuminated by the faint glow of a winter moon. The color palette is monochrome and cool, featuring whites, soft greys, and deep indigos. The scene is incredibly quiet and peaceful, capturing a high-end, editorial approach to tranquility and deep rest." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnWPx-y5piURSarJg-8xc2zm2bHtukp0J4WBe5Tncl0EdmJbs74M_4oof4jYeZXjrxJDYmCn7jp-pKRqrkCuziqUDc2BESdzLg-JuLiOMVreQ9SbaBc6EOpS7A7IUyPVXybrnWmDcqncSZmEyEET-qsw7TsO7FGEZAUPHTIX7j5KefjI9n4veMRa0VQTp8Dd6kif7UgUuJvr2ZSczJoHs2H_QHe5yvj9xMzoIQegTWsdMASOyCOjhNmVti_IquzY9w9jS-Fskbu96f"/>
+<div class="absolute inset-0 p-8 flex flex-col justify-end">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary-container" data-icon="spa" style="font-variation-settings: 'FILL' 1;">spa</span>
+<span class="text-xs font-bold text-secondary-container tracking-widest uppercase">Soundscape</span>
+</div>
+<h5 class="text-2xl font-headline font-bold text-white mb-2">Nordic Forest Rain</h5>
+<div class="flex items-center justify-between">
+<p class="text-surface-variant text-sm">60 min Ambient</p>
+<span class="material-symbols-outlined text-white text-3xl" data-icon="play_circle">play_circle</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Category: Stress Relief -->
+<section class="mb-16">
+<h4 class="text-2xl font-headline font-bold text-on-surface mb-8">Stress Relief</h4>
+<div class="space-y-4">
+<!-- List Style Card 1 -->
+<div class="flex items-center gap-6 p-4 rounded-[1.5rem] bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up of soft linen fabric in a warm off-white color, with natural folds and soft morning light casting gentle shadows. The image represents tactile comfort and tranquility, using a minimal editorial style that aligns with a premium digital wellness experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJT9m6tX9alTkozhwBzH_1tLBaF5zMETI2OFldWaRtpc6RYmnrKBQN-qrk2TKSKUUt0j2zimtaBKer80ArJG2Q8JvukdQVAiE-7AU8Y8nEggAW3gnHa7QkzTykiKkVphqdKimOpHA5hVAKD1PU9OldtTsHm9TcTu0NJQiiSc8x9rYsd1_tm2a1tprfV8T5bycz1GBAdBzAQhIdij8ON0oQo6kHJST1OxH68rs3_1E2-2nCCNMbyjnWTK8axjgxiyhK1g-pk2olOfqD"/>
+</div>
+<div class="flex-grow">
+<h6 class="font-headline font-bold text-on-surface">Unwinding the Day</h6>
+<p class="text-sm text-on-surface-variant">Release physical tension and mental noise</p>
+</div>
+<div class="flex items-center gap-6 pr-4">
+<span class="text-sm font-semibold text-primary">15 min</span>
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="play_circle" style="font-variation-settings: 'FILL' 0;">play_circle</span>
+</div>
+</div>
+<!-- List Style Card 2 -->
+<div class="flex items-center gap-6 p-4 rounded-[1.5rem] bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A calm lake surface at dusk, perfectly reflecting the soft pastel colors of the sky. The lighting is dim and diffused, with a palette of soft blues, pinks, and greys. The composition is symmetrical and peaceful, embodying an editorial aesthetic of serene stillness and high-end relaxation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOWVm6EdL1y9hI2g2sAqlGONTCh30qiPyc0F6WAqnLPkHlvmoOojEOgJ4AqCmr33f27Y4b3ASVrw3IFQlfjLeRDeD2xvaeveAqaAeLjLJGKRIKH2FenGfd7q-4mYImSt-UBztmK11PBQnBvvUrv18M1rR_zxxbd7U-w1UVz5RJunWama3hRigLxxB89nRmco7WNkomqnEac5AXxpwEbkI_6EXzT9u4mIE98oXU7rlsMF6dAXZXG7eQGYZjo-HtLiYN5TDXpXmcEZGF"/>
+</div>
+<div class="flex-grow">
+<h6 class="font-headline font-bold text-on-surface">Digital Detox</h6>
+<p class="text-sm text-on-surface-variant">Step away from screens and into yourself</p>
+</div>
+<div class="flex items-center gap-6 pr-4">
+<span class="text-sm font-semibold text-primary">12 min</span>
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="play_circle" style="font-variation-settings: 'FILL' 0;">play_circle</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-105 transition-transform z-40">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<!-- Floating Bottom Navigation -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-md">
+<nav class="glass-pill rounded-full p-2 flex items-center justify-between ambient-shadow">
+<a class="flex flex-col items-center gap-1 py-2 px-4 rounded-full transition-all" href="#">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="home_health">home_health</span>
+<span class="text-[10px] font-bold text-on-surface-variant">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 py-2 px-4 rounded-full bg-primary/10 transition-all" href="#">
+<span class="material-symbols-outlined text-primary active-glow" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="text-[10px] font-bold text-primary">Insights</span>
+</a>
+<a class="flex flex-col items-center gap-1 py-2 px-4 rounded-full transition-all" href="#">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="group">group</span>
+<span class="text-[10px] font-bold text-on-surface-variant">Community</span>
+</a>
+<a class="flex flex-col items-center gap-1 py-2 px-4 rounded-full transition-all" href="#">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+<span class="text-[10px] font-bold text-on-surface-variant">Settings</span>
+</a>
+</nav>
+</div>
+</body></html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Zenith — Mindful Journaling</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(248, 250, 243, 0.7);
+            backdrop-filter: blur(20px);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #55624d 0%, #98a68e 100%);
+        }
+        .soft-shadow {
+            box-shadow: 0 20px 40px -10px rgba(85, 98, 77, 0.06);
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e1e3dc",
+                        "surface-container": "#ecefe8",
+                        "secondary-fixed-dim": "#e3beba",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#c9c7bc",
+                        "outline-variant": "#c5c8be",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#2e312d",
+                        "primary-container": "#98a68e",
+                        "on-secondary-fixed": "#2b1614",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#a4a298",
+                        "on-secondary-fixed-variant": "#5b403d",
+                        "primary-fixed-dim": "#bdcbb2",
+                        "on-primary-fixed": "#131e0e",
+                        "primary": "#55624d",
+                        "background": "#f8faf3",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4ed",
+                        "secondary-container": "#fed7d2",
+                        "surface-dim": "#d8dbd4",
+                        "surface": "#f8faf3",
+                        "on-tertiary-fixed": "#1c1c15",
+                        "on-primary-fixed-variant": "#3e4a37",
+                        "outline": "#757870",
+                        "on-surface": "#191c18",
+                        "tertiary-fixed": "#e5e2d8",
+                        "on-tertiary-fixed-variant": "#48473f",
+                        "on-secondary-container": "#795b58",
+                        "on-primary-container": "#2f3c29",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e1e3dc",
+                        "secondary-fixed": "#ffdad6",
+                        "secondary": "#755754",
+                        "on-surface-variant": "#444841",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e7e9e2",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8faf3",
+                        "surface-tint": "#55624d",
+                        "tertiary": "#605f56",
+                        "on-background": "#191c18",
+                        "on-tertiary-container": "#393931",
+                        "inverse-primary": "#bdcbb2",
+                        "primary-fixed": "#d9e7cd",
+                        "inverse-on-surface": "#eff2ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col">
+<!-- Top AppBar (Task Focused: Suppressed icons, centered title) -->
+<header class="h-16 flex items-center justify-between px-6 sticky top-0 z-50 glass-panel">
+<div class="w-10">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">close</span>
+</button>
+</div>
+<h1 class="text-xl font-extrabold tracking-tight text-primary">Zenith</h1>
+<div class="w-10">
+<!-- Space for balance -->
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 max-w-2xl mx-auto w-full px-6 py-12 md:py-20 flex flex-col gap-12">
+<!-- Header & Prompt -->
+<section class="space-y-4">
+<h2 class="text-4xl md:text-5xl font-extrabold text-on-surface tracking-tight">Today's Reflection</h2>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<p class="text-lg font-medium">What made you smile today?</p>
+</div>
+</section>
+<!-- Input Area -->
+<section class="relative">
+<div class="bg-surface-container-low rounded-xl p-8 min-h-[400px] soft-shadow">
+<textarea class="w-full h-full min-h-[340px] bg-transparent border-none focus:ring-0 text-xl leading-relaxed text-on-surface placeholder:text-outline-variant resize-none p-0" placeholder="Begin your thoughts here..."></textarea>
+</div>
+<!-- Asymmetrical Decorative Element -->
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-secondary-container opacity-20 rounded-full blur-3xl -z-10"></div>
+</section>
+<!-- Mood Selector -->
+<section class="space-y-6">
+<p class="text-sm font-semibold tracking-widest text-outline uppercase px-1">How are you feeling?</p>
+<div class="flex flex-wrap gap-4 items-center">
+<!-- Calm -->
+<button class="group flex flex-col items-center gap-2 p-2 rounded-xl transition-all hover:bg-surface-container-high">
+<div class="w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">self_improvement</span>
+</div>
+<span class="text-xs font-bold text-on-surface-variant">Calm</span>
+</button>
+<!-- Happy -->
+<button class="group flex flex-col items-center gap-2 p-2 rounded-xl transition-all hover:bg-surface-container-high">
+<div class="w-14 h-14 rounded-full bg-secondary-container flex items-center justify-center transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">sentiment_satisfied</span>
+</div>
+<span class="text-xs font-bold text-on-surface-variant">Joyful</span>
+</button>
+<!-- Focused -->
+<button class="group flex flex-col items-center gap-2 p-2 rounded-xl transition-all hover:bg-surface-container-high">
+<div class="w-14 h-14 rounded-full bg-tertiary-fixed flex items-center justify-center transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">center_focus_strong</span>
+</div>
+<span class="text-xs font-bold text-on-surface-variant">Focused</span>
+</button>
+<!-- Tired -->
+<button class="group flex flex-col items-center gap-2 p-2 rounded-xl transition-all hover:bg-surface-container-high">
+<div class="w-14 h-14 rounded-full bg-surface-container-highest flex items-center justify-center transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-outline" style="font-variation-settings: 'FILL' 1;">bedtime</span>
+</div>
+<span class="text-xs font-bold text-on-surface-variant">Tired</span>
+</button>
+<!-- Emotional -->
+<button class="group flex flex-col items-center gap-2 p-2 rounded-xl transition-all hover:bg-surface-container-high">
+<div class="w-14 h-14 rounded-full bg-primary-fixed-dim flex items-center justify-center transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-on-primary-fixed-variant" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+<span class="text-xs font-bold text-on-surface-variant">Tender</span>
+</button>
+</div>
+</section>
+<!-- Save Action -->
+<section class="flex flex-col items-center pt-8 pb-12">
+<button class="primary-gradient text-on-primary px-12 py-4 rounded-full font-bold text-lg soft-shadow transition-all hover:brightness-110 active:scale-95 flex items-center gap-3">
+<span>Save Entry</span>
+<span class="material-symbols-outlined text-xl">check_circle</span>
+</button>
+<p class="mt-4 text-sm text-outline">Your reflection is private and encrypted.</p>
+</section>
+</main>
+<!-- Background Image / Decorative Moment -->
+<div class="fixed inset-0 -z-20 overflow-hidden pointer-events-none">
+<img class="w-full h-full object-cover opacity-[0.03] scale-110 blur-sm" data-alt="A serene close-up photograph of lush green fern leaves covered in morning dew, captured in soft morning light. The composition is organic and minimalist, emphasizing natural patterns and tranquil textures. The color palette is dominated by muted sage greens and soft silv-grey, perfectly aligning with a premium, light-mode sanctuary aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0byKwGxW8fNzXPQZvFrnkrDblzs3-BZcIdYXbvGEZQbnW9P13B0eUO-5gNRp8IBNgkS121iDe2NGuBDFYZmh7kD0R0UQVXUQKxP_5WQsfu-H6GZ3TOeBQw7cJXzohocEaCWRGQUxMjeppsUKHwhFMG7h0VfEste6k6Kdenok-j0FOC65eD90w3rFJqad-vCaX8Zj2QDIvrVryA8pQWX2lge4-C32GYeOqw5PfP2v5MQD7AKRWhXlTUAJAzmnPXOGuUP5qC7iOhNpV"/>
+</div>
+</body></html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Zenith - Sleep Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error": "#ffffff",
+                      "surface-variant": "#e1e3dc",
+                      "surface-container": "#ecefe8",
+                      "secondary-fixed-dim": "#e3beba",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#c9c7bc",
+                      "outline-variant": "#c5c8be",
+                      "on-tertiary": "#ffffff",
+                      "inverse-surface": "#2e312d",
+                      "primary-container": "#98a68e",
+                      "on-secondary-fixed": "#2b1614",
+                      "on-secondary": "#ffffff",
+                      "tertiary-container": "#a4a298",
+                      "on-secondary-fixed-variant": "#5b403d",
+                      "primary-fixed-dim": "#bdcbb2",
+                      "on-primary-fixed": "#131e0e",
+                      "primary": "#55624d",
+                      "background": "#f8faf3",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#f2f4ed",
+                      "secondary-container": "#fed7d2",
+                      "surface-dim": "#d8dbd4",
+                      "surface": "#f8faf3",
+                      "on-tertiary-fixed": "#1c1c15",
+                      "on-primary-fixed-variant": "#3e4a37",
+                      "outline": "#757870",
+                      "on-surface": "#191c18",
+                      "tertiary-fixed": "#e5e2d8",
+                      "on-tertiary-fixed-variant": "#48473f",
+                      "on-secondary-container": "#795b58",
+                      "on-primary-container": "#2f3c29",
+                      "error-container": "#ffdad6",
+                      "surface-container-highest": "#e1e3dc",
+                      "secondary-fixed": "#ffdad6",
+                      "secondary": "#755754",
+                      "on-surface-variant": "#444841",
+                      "on-error-container": "#93000a",
+                      "surface-container-high": "#e7e9e2",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#f8faf3",
+                      "surface-tint": "#55624d",
+                      "tertiary": "#605f56",
+                      "on-background": "#191c18",
+                      "on-tertiary-container": "#393931",
+                      "inverse-primary": "#bdcbb2",
+                      "primary-fixed": "#d9e7cd",
+                      "inverse-on-surface": "#eff2ea"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "display": ["Manrope"],
+                      "body": ["Plus Jakarta Sans"],
+                      "label": ["Plus Jakarta Sans"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .soft-shadow {
+            box-shadow: 0 20px 40px -15px rgba(85, 98, 77, 0.08);
+        }
+        .glass-pill {
+            background: rgba(248, 250, 243, 0.7);
+            backdrop-filter: blur(20px);
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8faf3;
+            color: #191c18;
+        }
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+        .chart-mask {
+            mask-image: linear-gradient(to top, transparent, black 20%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 bg-background/80 backdrop-blur-md px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="text-xl font-extrabold tracking-tight text-primary">Zenith</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="share">share</span>
+</button>
+<span class="material-symbols-outlined text-on-surface text-3xl" data-icon="account_circle">account_circle</span>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-6 space-y-12 mt-8">
+<!-- Hero Section: Sleep Score -->
+<section class="flex flex-col items-center text-center space-y-6">
+<div class="space-y-1">
+<p class="text-on-surface-variant font-medium tracking-wide">LAST NIGHT'S REST</p>
+<h2 class="text-4xl font-extrabold text-primary">Restorative Calm</h2>
+</div>
+<div class="relative w-64 h-64 flex items-center justify-center">
+<!-- Circular Gauge -->
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-container-highest" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-width="12"></circle>
+<circle cx="128" cy="128" fill="transparent" r="110" stroke="url(#primaryGradient)" stroke-dasharray="690" stroke-dashoffset="110" stroke-linecap="round" stroke-width="12"></circle>
+<defs>
+<lineargradient id="primaryGradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#55624d;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#98a68e;stop-opacity:1"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-6xl font-extrabold text-on-surface tracking-tighter">84</span>
+<span class="text-on-surface-variant font-semibold">SLEEP SCORE</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-8 w-full max-w-md pt-4">
+<div class="flex flex-col">
+<span class="text-on-surface-variant text-sm">Duration</span>
+<span class="text-lg font-bold">7h 42m</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface-variant text-sm">Recovery</span>
+<span class="text-lg font-bold text-primary">High</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface-variant text-sm">Efficiency</span>
+<span class="text-lg font-bold">92%</span>
+</div>
+</div>
+</section>
+<!-- Sleep Phases Section: Layered Area Chart -->
+<section class="space-y-6">
+<div class="flex items-end justify-between">
+<h3 class="text-2xl font-bold text-on-surface">Sleep Phases</h3>
+<div class="flex gap-4 text-xs font-semibold text-on-surface-variant uppercase tracking-widest">
+<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary"></span> Deep</div>
+<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary-container"></span> REM</div>
+<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span> Light</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-[2rem] p-8 soft-shadow aspect-[16/9] relative overflow-hidden">
+<!-- Mock Area Chart using SVG -->
+<svg class="w-full h-full chart-mask" viewbox="0 0 800 300">
+<!-- Light Sleep (Bottom Layer) -->
+<path d="M0,300 L0,150 C100,140 200,180 300,160 C400,140 500,120 600,140 C700,160 800,130 800,130 L800,300 Z" fill="#e1e3dc" opacity="0.6"></path>
+<!-- REM Sleep (Middle Layer) -->
+<path d="M0,300 L0,220 C100,200 200,230 300,210 C400,190 500,220 600,200 C700,180 800,210 800,210 L800,300 Z" fill="#98a68e" opacity="0.8"></path>
+<!-- Deep Sleep (Top Layer) -->
+<path d="M0,300 L0,260 C100,250 200,270 300,255 C400,240 500,260 600,250 C700,245 800,255 800,255 L800,300 Z" fill="#55624d"></path>
+</svg>
+<div class="absolute bottom-6 left-8 right-8 flex justify-between text-xs font-medium text-on-surface-variant/60 uppercase tracking-tighter">
+<span>11 PM</span>
+<span>1 AM</span>
+<span>3 AM</span>
+<span>5 AM</span>
+<span>7 AM</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-surface-container-lowest p-6 rounded-xl soft-shadow border border-outline-variant/10">
+<div class="text-primary text-sm font-bold uppercase mb-1">Deep Sleep</div>
+<div class="text-2xl font-extrabold">1h 12m</div>
+<div class="text-on-surface-variant text-xs mt-1">15% of total • Optimal</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl soft-shadow border border-outline-variant/10">
+<div class="text-primary-container text-sm font-bold uppercase mb-1">REM Sleep</div>
+<div class="text-2xl font-extrabold">2h 05m</div>
+<div class="text-on-surface-variant text-xs mt-1">27% of total • High</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl soft-shadow border border-outline-variant/10">
+<div class="text-surface-variant text-sm font-bold uppercase mb-1">Light Sleep</div>
+<div class="text-2xl font-extrabold">4h 25m</div>
+<div class="text-on-surface-variant text-xs mt-1">58% of total • Normal</div>
+</div>
+</div>
+</section>
+<!-- Bento Layout: HR & Consistency -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Heart Rate -->
+<div class="bg-surface-container-low rounded-[2rem] p-8 space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-bold">Sleeping Heart Rate</h3>
+<span class="material-symbols-outlined text-secondary" data-icon="favorite">favorite</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-extrabold">52</span>
+<span class="text-on-surface-variant font-medium">BPM AVG</span>
+</div>
+<div class="h-32 w-full flex items-end gap-1.5 overflow-hidden">
+<!-- Heart rate bars -->
+<div class="bg-primary/20 w-full h-[60%] rounded-t-full"></div>
+<div class="bg-primary/20 w-full h-[55%] rounded-t-full"></div>
+<div class="bg-primary/20 w-full h-[65%] rounded-t-full"></div>
+<div class="bg-primary/30 w-full h-[75%] rounded-t-full"></div>
+<div class="bg-primary/40 w-full h-[45%] rounded-t-full"></div>
+<div class="bg-primary w-full h-[35%] rounded-t-full"></div>
+<div class="bg-primary/40 w-full h-[50%] rounded-t-full"></div>
+<div class="bg-primary/20 w-full h-[60%] rounded-t-full"></div>
+<div class="bg-primary/20 w-full h-[70%] rounded-t-full"></div>
+<div class="bg-primary/20 w-full h-[55%] rounded-t-full"></div>
+<div class="bg-primary/30 w-full h-[65%] rounded-t-full"></div>
+<div class="bg-primary/20 w-full h-[80%] rounded-t-full"></div>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed">Your resting heart rate remained low and steady, indicating excellent physical recovery.</p>
+</div>
+<!-- Consistency -->
+<div class="bg-surface-container-low rounded-[2rem] p-8 flex flex-col justify-between">
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-bold">Sleep Consistency</h3>
+<span class="material-symbols-outlined text-primary" data-icon="calendar_today">calendar_today</span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant font-medium">Weekly Accuracy</span>
+<span class="font-bold text-primary">94%</span>
+</div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[94%] rounded-full"></div>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-2">
+<div class="flex flex-col items-center gap-2">
+<div class="w-full aspect-square rounded-lg bg-primary"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">M</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-full aspect-square rounded-lg bg-primary-container"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">T</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-full aspect-square rounded-lg bg-primary"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">W</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-full aspect-square rounded-lg bg-primary"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">T</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-full aspect-square rounded-lg bg-primary"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">F</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-full aspect-square rounded-lg bg-primary"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">S</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-full aspect-square rounded-lg bg-secondary-container"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">S</span>
+</div>
+</div>
+</div>
+<div class="pt-6 border-t border-outline-variant/10 mt-6">
+<p class="text-on-surface-variant text-sm italic">"You’ve kept your bedtime within 15 minutes for 5 days straight."</p>
+</div>
+</div>
+</section>
+<!-- Insights Summary Card -->
+<section class="bg-secondary-container rounded-[2rem] p-10 flex flex-col md:flex-row items-center gap-10">
+<div class="flex-shrink-0 w-32 h-32 relative">
+<img class="w-full h-full object-cover rounded-3xl rotate-3" data-alt="A soft-focus, artistic high-end 3D render of an abstract crescent moon shape made of smooth sage green ceramic, floating over a bed of white silk. The lighting is ethereal and warm, suggesting a deep sense of tranquility and luxurious rest. Professional studio product photography style with a shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_QYqfHAlXxvT24Ni5_-Wq1bbc-RrZMRk-nfSYczjKAEeR-N375gWUy9v7fUbQiO9-o8b5aUpB3q7hZKK_onjVJhtLNcPEaudS_kdBhj2y_vgyJL8PpOjgdQIT03QkDqlUI_7XimIaSruqjpepDL8M2mIWHZ2VpdGdTMUWsoE09nykfTq-N5KJgnwrzKWCwVvi_Jv_B1l8OK0Aj6hQyF-LA8N0LlsaoJRLPe9eLOIPeLuThP0ooHs0ykJkwEfNBn9YqdqBx4EO_gUu"/>
+</div>
+<div class="space-y-4">
+<h3 class="text-2xl font-extrabold text-on-secondary-container">Zenith Wisdom</h3>
+<p class="text-on-secondary-container/80 text-lg leading-relaxed font-medium">
+                    Your REM cycle was 15% longer than average. This suggests significant mental processing and creative consolidation occurred last night. You may feel particularly focused and imaginative today.
+                </p>
+<button class="px-8 py-3 bg-secondary text-on-secondary rounded-full font-bold text-sm tracking-wide hover:opacity-90 transition-opacity">
+                    OPTIMIZE TONIGHT
+                </button>
+</div>
+</section>
+</main>
+<!-- Floating Navigation Pill -->
+<nav class="fixed bottom-8 left-1/2 -translate-x-1/2 glass-pill px-6 py-4 rounded-full flex items-center gap-10 soft-shadow z-50 border border-white/20">
+<div class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="home_health">home_health</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Dashboard</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-primary cursor-pointer relative">
+<span class="material-symbols-outlined font-variation-settings: 'FILL' 1" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Insights</span>
+<div class="absolute -bottom-2 w-1 h-1 bg-primary rounded-full"></div>
+</div>
+<div class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Community</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Settings</span>
+</div>
+</nav>
+<!-- Contextual FAB (Suppressed as per detail page rules, but kept minimal if navigation required) -->
+</body></html>
