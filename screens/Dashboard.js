@@ -1,251 +1,290 @@
-import React, { useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Dimensions, Animated, Easing } from 'react-native';
+import React, { useRef } from 'react';
+import { View, Text, StyleSheet, ScrollView, Animated, Dimensions, TouchableOpacity } from 'react-native';
+import { Bell, Play, Moon, Footprints, Heart, Zap } from 'lucide-react-native';
 import { Colors } from '../theme/colors';
 import MetricRing from '../components/MetricRing';
-import { User, Bell } from 'lucide-react-native';
 
 const { width } = Dimensions.get('window');
 
-const Dashboard = () => {
-  const breatheAnim = useRef(new Animated.Value(0)).current;
+export default function Dashboard() {
+  const scrollY = useRef(new Animated.Value(0)).current;
 
-  useEffect(() => {
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(breatheAnim, {
-          toValue: 1,
-          duration: 4500,
-          easing: Easing.bezier(0.4, 0, 0.2, 1),
-          useNativeDriver: true,
-        }),
-        Animated.timing(breatheAnim, {
-          toValue: 0,
-          duration: 4500,
-          easing: Easing.bezier(0.4, 0, 0.2, 1),
-          useNativeDriver: true,
-        }),
-      ])
-    ).start();
-  }, [breatheAnim]);
-
-  const liquidScale = breatheAnim.interpolate({
-    inputRange: [0, 1],
-    outputRange: [1, 1.5],
+  // Interpolations for Header
+  const headerOpacity = scrollY.interpolate({
+    inputRange: [0, 100],
+    outputRange: [1, 0],
+    extrapolate: 'clamp',
   });
 
-  const liquidOpacity = breatheAnim.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0.1, 0.4],
+  const headerTranslateY = scrollY.interpolate({
+    inputRange: [0, 100],
+    outputRange: [0, -20],
+    extrapolate: 'clamp',
   });
 
-  const innerScale = breatheAnim.interpolate({
-    inputRange: [0, 1],
-    outputRange: [1, 1.2],
+  // Interpolations for Hero Card
+  const heroScale = scrollY.interpolate({
+    inputRange: [-100, 0, 150],
+    outputRange: [1.1, 1, 0.95],
+    extrapolate: 'clamp',
   });
+
+  const renderMetric = (label, value, icon, color, subtext, index) => {
+    // Each card reacts slightly differently for a staggered feel
+    const cardY = scrollY.interpolate({
+      inputRange: [0, 300],
+      outputRange: [0, -10 * (index + 1)],
+      extrapolate: 'clamp',
+    });
+
+    return (
+      <Animated.View 
+        key={label}
+        style={[
+          styles.metricCard,
+          { transform: [{ translateY: cardY }] }
+        ]}
+      >
+        <View style={styles.metricHeader}>
+          <MetricRing progress={0.65} size={60} strokeWidth={6} color={color} value={value} />
+        </View>
+        <Text style={styles.metricLabel}>{label}</Text>
+        <Text style={styles.metricSubtext}>{subtext}</Text>
+      </Animated.View>
+    );
+  };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-      <View style={styles.header}>
-        <View>
-          <Text style={styles.greeting}>Good morning,</Text>
-          <Text style={styles.name}>Sarah</Text>
-        </View>
-        <TouchableOpacity style={styles.iconBtn}>
-           <Bell size={24} color={Colors.primary} />
-        </TouchableOpacity>
-      </View>
-
-      <View style={styles.bentoGrid}>
-        <View style={[styles.card, styles.breathingCard]}>
-          <Text style={styles.cardLabel}>MINDFULNESS</Text>
-          <Text style={styles.cardTitle}>Liquid Breath</Text>
-          <View style={styles.breathingContainer}>
-             {/* Liquid Glass Layers */}
-             <Animated.View style={[styles.liquidLayer, { transform: [{ scale: liquidScale }], opacity: liquidOpacity }]} />
-             <Animated.View style={[styles.liquidLayer, { transform: [{ scale: Animated.multiply(liquidScale, 0.8) }], opacity: 0.1 }]} />
-             <Animated.View style={[styles.mainCircle, { transform: [{ scale: innerScale }] }]}>
-                <View style={styles.glassCore} />
-             </Animated.View>
+    <View style={styles.container}>
+      <Animated.ScrollView
+        onScroll={Animated.event(
+          [{ nativeEvent: { contentOffset: { y: scrollY } } }],
+          { useNativeDriver: true }
+        )}
+        scrollEventThrottle={16}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
+        {/* Header Section */}
+        <Animated.View style={[styles.header, { opacity: headerOpacity, transform: [{ translateY: headerTranslateY }] }]}>
+          <View>
+            <Text style={styles.greeting}>Good morning,</Text>
+            <Text style={styles.name}>Sarah</Text>
           </View>
-          <Text style={styles.breathingSubtext}>Breathe with the flow</Text>
-        </View>
+          <TouchableOpacity style={styles.iconButton}>
+            <Bell size={24} color={Colors.onSurface} />
+          </TouchableOpacity>
+        </Animated.View>
 
-        <View style={[styles.card, styles.stressCard]}>
-          <Text style={styles.cardLabel}>VITALS</Text>
-          <Text style={styles.stressTitle}>Daily Balance</Text>
-          <View style={styles.balanceVisual}>
-             <View style={styles.balanceBar}>
-                <View style={[styles.balanceProgress, { width: '65%' }]} />
-             </View>
+        {/* Hero Section */}
+        <Animated.View style={[styles.heroCard, { transform: [{ scale: heroScale }] }]}>
+          <View style={styles.heroContent}>
+            <View>
+              <Text style={styles.heroTag}>MINDFULNESS</Text>
+              <Text style={styles.heroTitle}>Liquid Breath</Text>
+            </View>
+            <View style={styles.breathingContainer}>
+              <View style={[styles.breathingCircle, styles.breathingCircleOuter]} />
+              <View style={[styles.breathingCircle, styles.breathingCircleInner]} />
+            </View>
+            <Text style={styles.heroSubtitle}>Breathe with the flow</Text>
           </View>
-          <Text style={styles.stressValue}>65% Calm</Text>
-        </View>
-      </View>
+          <View style={styles.vitalsPreview}>
+            <Text style={styles.vitalsTag}>VITALS</Text>
+            <Text style={styles.vitalsTitle}>Daily Balance</Text>
+            <View style={styles.vitalsBarContainer}>
+              <View style={styles.vitalsBar} />
+            </View>
+            <Text style={styles.vitalsValue}>65% Calm</Text>
+          </View>
+        </Animated.View>
 
-      <Text style={styles.sectionTitle}>Daily Metrics</Text>
-      <View style={styles.metricsGrid}>
-        <MetricRing label="Sleep" value="7.2h" progress={70} />
-        <MetricRing label="Steps" value="6.4k" progress={64} />
-      </View>
-    </ScrollView>
+        <Text style={styles.sectionTitle}>Daily Metrics</Text>
+        
+        {/* Metrics Grid */}
+        <View style={styles.metricsGrid}>
+          {renderMetric('SLEEP', '7.2h', Moon, '#55624d', 'Restorative', 0)}
+          {renderMetric('STEPS', '6.4k', Footprints, '#755754', 'Active', 1)}
+        </View>
+
+        <View style={styles.metricsGrid}>
+          {renderMetric('HEART', '72', Heart, '#98a68e', 'Stable', 2)}
+          {renderMetric('ENERGY', '84%', Zap, '#fed7d2', 'High', 3)}
+        </View>
+        
+        {/* Bottom Padding for Nav */}
+        <View style={{ height: 120 }} />
+      </Animated.ScrollView>
+    </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.surface,
   },
-  content: {
+  scrollContent: {
     padding: 24,
-    paddingTop: 80,
-    paddingBottom: 140,
+    paddingTop: 60,
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: 48,
+    alignItems: 'center',
+    marginBottom: 32,
   },
   greeting: {
-    fontSize: 42,
-    fontFamily: 'Manrope-Light',
-    color: Colors.primary,
-    letterSpacing: -1,
+    fontSize: 28,
+    fontFamily: 'Manrope',
+    color: Colors.onSurface,
+    opacity: 0.8,
   },
   name: {
-    fontSize: 42,
-    fontFamily: 'Manrope-Bold',
-    color: Colors.primary,
-    letterSpacing: -1,
-    marginTop: -8,
-  },
-  iconBtn: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    backgroundColor: Colors.surfaceContainerLow,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  bentoGrid: {
-    flexDirection: 'row',
-    gap: 20,
-    marginBottom: 48,
-  },
-  card: {
-    borderRadius: 40,
-    padding: 24,
-    shadowColor: Colors.primary,
-    shadowOffset: { width: 0, height: 20 },
-    shadowOpacity: 0.05,
-    shadowRadius: 40,
-    elevation: 5,
-  },
-  breathingCard: {
-    flex: 1.2,
-    backgroundColor: Colors.surfaceContainerLowest,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-  },
-  cardLabel: {
-    fontSize: 10,
-    fontWeight: '800',
-    color: Colors.outline,
-    letterSpacing: 2,
-    marginBottom: 8,
-    opacity: 0.5,
-  },
-  cardTitle: {
-    fontSize: 18,
-    fontFamily: 'Manrope-SemiBold',
-    color: Colors.primary,
-    marginBottom: 32,
-  },
-  breathingContainer: {
-    width: 140,
-    height: 140,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 32,
-  },
-  liquidLayer: {
-    position: 'absolute',
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    backgroundColor: Colors.primary,
-  },
-  mainCircle: {
-    width: 70,
-    height: 70,
-    borderRadius: 35,
-    backgroundColor: 'white',
-    justifyContent: 'center',
-    alignItems: 'center',
-    shadowColor: Colors.primary,
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.1,
-    shadowRadius: 20,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.8)',
-  },
-  glassCore: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: Colors.primary,
-    opacity: 0.2,
-  },
-  breathingSubtext: {
-    fontSize: 12,
-    color: Colors.onSurfaceVariant,
-    opacity: 0.6,
-    fontStyle: 'italic',
-  },
-  stressCard: {
-    flex: 0.8,
-    backgroundColor: Colors.surfaceContainerLow,
-    justifyContent: 'space-between',
-  },
-  stressTitle: {
-    fontSize: 20,
-    fontFamily: 'Manrope-Bold',
+    fontSize: 32,
+    fontFamily: 'Manrope',
+    fontWeight: '700',
     color: Colors.onSurface,
   },
-  balanceVisual: {
+  iconButton: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: Colors.surfaceContainerHigh,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  heroCard: {
+    flexDirection: 'row',
+    backgroundColor: '#fff',
+    borderRadius: 32,
+    padding: 24,
+    marginBottom: 32,
+    shadowColor: Colors.primary,
+    shadowOffset: { width: 0, height: 20 },
+    shadowOpacity: 0.1,
+    shadowRadius: 30,
+    elevation: 8,
+  },
+  heroContent: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  heroTag: {
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 2,
+    color: Colors.outline,
+    marginBottom: 8,
+  },
+  heroTitle: {
+    fontSize: 20,
+    fontFamily: 'Manrope',
+    color: Colors.onSurface,
+  },
+  breathingContainer: {
+    width: 120,
+    height: 120,
+    alignItems: 'center',
+    justifyContent: 'center',
     marginVertical: 20,
   },
-  balanceBar: {
-    height: 60,
-    width: '100%',
-    backgroundColor: 'rgba(255,255,255,0.5)',
-    borderRadius: 20,
-    overflow: 'hidden',
-    justifyContent: 'flex-end',
-  },
-  balanceProgress: {
-    height: '65%',
+  breathingCircle: {
+    position: 'absolute',
+    borderRadius: 60,
     backgroundColor: Colors.primary,
-    opacity: 0.2,
-    borderRadius: 20,
   },
-  stressValue: {
+  breathingCircleOuter: {
+    width: 100,
+    height: 100,
+    opacity: 0.1,
+  },
+  breathingCircleInner: {
+    width: 40,
+    height: 40,
+    opacity: 0.3,
+  },
+  heroSubtitle: {
+    fontSize: 12,
+    color: Colors.outline,
+    fontStyle: 'italic',
+  },
+  vitalsPreview: {
+    flex: 1,
+    paddingLeft: 24,
+    borderLeftWidth: 1,
+    borderLeftColor: Colors.surfaceContainerLow,
+    justifyContent: 'center',
+  },
+  vitalsTag: {
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 2,
+    color: Colors.outline,
+    marginBottom: 16,
+  },
+  vitalsTitle: {
+    fontSize: 18,
+    fontFamily: 'Manrope',
+    marginBottom: 20,
+  },
+  vitalsBarContainer: {
+    height: 32,
+    backgroundColor: Colors.surfaceContainerLow,
+    borderRadius: 16,
+    overflow: 'hidden',
+    marginBottom: 12,
+  },
+  vitalsBar: {
+    width: '65%',
+    height: '100%',
+    backgroundColor: Colors.surfaceDim,
+    borderRadius: 16,
+  },
+  vitalsValue: {
     fontSize: 14,
-    fontWeight: 'bold',
-    color: Colors.primary,
+    fontWeight: '700',
+    color: Colors.onSurface,
   },
   sectionTitle: {
-    fontSize: 24,
-    fontFamily: 'Manrope-Bold',
-    color: Colors.primary,
-    marginBottom: 28,
+    fontSize: 22,
+    fontFamily: 'Manrope',
+    fontWeight: '700',
+    color: Colors.onSurface,
+    marginBottom: 20,
   },
   metricsGrid: {
     flexDirection: 'row',
-    gap: 16,
+    justifyContent: 'space-between',
+    marginBottom: 16,
+  },
+  metricCard: {
+    width: (width - 64) / 2,
+    backgroundColor: '#fff',
+    borderRadius: 24,
+    padding: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.05,
+    shadowRadius: 20,
+    elevation: 4,
+  },
+  metricHeader: {
+    marginBottom: 12,
+    alignItems: 'center',
+  },
+  metricLabel: {
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.5,
+    color: Colors.outline,
+    marginBottom: 4,
+    textAlign: 'center',
+  },
+  metricSubtext: {
+    fontSize: 12,
+    color: Colors.outline,
+    textAlign: 'center',
   },
 });
-
-export default Dashboard;

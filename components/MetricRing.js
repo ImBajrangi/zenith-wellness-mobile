@@ -3,21 +3,19 @@ import { View, Text, StyleSheet } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 import { Colors } from '../theme/colors';
 
-const MetricRing = ({ label, value, progress }) => {
-  const size = 100;
-  const strokeWidth = 8;
+const MetricRing = ({ label, value, progress, size = 100, strokeWidth = 8, color = Colors.primary }) => {
   const radius = (size - strokeWidth) / 2;
   const circumference = radius * 2 * Math.PI;
   const offset = circumference - (progress / 100) * circumference;
 
   return (
-    <View style={styles.container}>
-      <View style={styles.svgContainer}>
+    <View style={styles.outerContainer}>
+      <View style={[styles.svgContainer, { width: size, height: size }]}>
         <Svg height={size} width={size}>
           <Defs>
             <LinearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <Stop offset="0%" stopColor={Colors.primary} />
-              <Stop offset="100%" stopColor={Colors.primaryContainer} />
+              <Stop offset="0%" stopColor={color} />
+              <Stop offset="100%" stopColor={color + 'aa'} />
             </LinearGradient>
           </Defs>
           <Circle
@@ -45,29 +43,20 @@ const MetricRing = ({ label, value, progress }) => {
           <Text style={styles.valueText}>{value}</Text>
         </View>
       </View>
-      <Text style={styles.labelText}>{label.toUpperCase()}</Text>
+      {label && <Text style={styles.labelText}>{label.toUpperCase()}</Text>}
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
+  outerContainer: {
     alignItems: 'center',
-    backgroundColor: Colors.surfaceContainerLowest,
-    padding: 16,
-    borderRadius: 24,
-    flex: 1,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.03,
-    shadowRadius: 20,
-    elevation: 2,
+    justifyContent: 'center',
   },
   svgContainer: {
     position: 'relative',
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 12,
   },
   textContainer: {
     position: 'absolute',
@@ -75,16 +64,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   valueText: {
-    fontSize: 14,
-    fontFamily: 'Manrope-Bold',
+    fontSize: 13,
+    fontWeight: '700',
     color: Colors.onSurface,
   },
   labelText: {
     fontSize: 10,
     fontWeight: '800',
-    color: Colors.onSurfaceVariant,
+    color: Colors.outline,
     letterSpacing: 1.5,
-    opacity: 0.6,
+    marginTop: 8,
   },
 });
 
